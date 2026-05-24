@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Página 210 - Pérdida de biodiversidad</title>
+<style>
+body{font-family:Arial,sans-serif;background:#eef7ef;margin:0;color:#1f2937}
+header{background:#166534;color:white;padding:26px;text-align:center}
+main{max-width:1150px;margin:auto;padding:24px}
+.card{background:white;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 4px 14px #0001;border-left:9px solid #57cc99}
+.card.red{border-left-color:#ef4444}
+.card.orange{border-left-color:#f59e0b}
+.card.blue{border-left-color:#3b82f6}
+h2{margin-top:0;color:#17456b}
+input,select,textarea{
+width:100%;
+box-sizing:border-box;
+padding:11px;
+border:1px solid #cbd5e1;
+border-radius:10px;
+margin:8px 0 12px;
+font-size:15px;
+}
+textarea{min-height:85px}
+button{
+background:#2563eb;
+color:white;
+border:0;
+border-radius:10px;
+padding:10px 16px;
+font-weight:700;
+cursor:pointer;
+margin:5px 5px 8px 0;
+}
+.hidden{
+display:none;
+background:#eef6ff;
+border-radius:12px;
+padding:12px;
+margin-top:8px;
+}
+.ok{color:#15803d;font-weight:700}
+.bad{color:#b91c1c;font-weight:700}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:14px;
+}
+pre{
+white-space:pre-wrap;
+background:#f8fafc;
+border-radius:12px;
+padding:14px;
+}
+.score{
+font-size:22px;
+font-weight:800;
+color:#17456b;
+}
+</style>
+
+<script>
+let score=0,total=0,done={};
+
+function norm(s){
+return (s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();
+}
+
+function show(id){
+document.getElementById(id).style.display='block';
+}
+
+function checkText(id,answers,fb){
+if(done[id]) return;
+
+total++;
+
+const val=norm(document.getElementById(id).value);
+
+let ok=answers.some(a=>val.includes(norm(a)));
+
+const out=document.getElementById(fb);
+
+if(ok){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa las palabras clave.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function checkSelect(id,answer,fb){
+if(done[id]) return;
+
+total++;
+
+const val=document.getElementById(id).value;
+
+const out=document.getElementById(fb);
+
+if(val===answer){
+score++;
+out.innerHTML='✅ Correcto';
+out.className='hidden ok';
+}else{
+out.innerHTML='❌ Revisa.';
+out.className='hidden bad';
+}
+
+out.style.display='block';
+done[id]=true;
+updateScore();
+}
+
+function updateScore(){
+document.getElementById('score').innerText=score+' / '+total;
+}
+</script>
+
+</head>
+<body>
+
+<header>
+<h1>🌿 Página 210 - La pérdida de biodiversidad</h1>
+<p>Comprende causas, consecuencias y relaciones ecológicas.</p>
+</header>
+
+<main>
+
+<div class="card blue">
+<h2>1️⃣ Infografía central</h2>
+
+<pre>
+PÉRDIDA DE BIODIVERSIDAD
+
+🌳 Destrucción de hábitats
+☠️ Contaminación
+🌍 Cambio climático
+🎣 Sobreexplotación
+🐍 Introducción de especies exóticas
+</pre>
+
+</div>
+
+<div class="card">
+<h2>2️⃣ Esquema semivacío</h2>
+
+<p>La biodiversidad disminuye por la destrucción de __________.</p>
+
+<input id="q1">
+
+<button onclick="checkText('q1',['habitats'],'f1')">COMPROBAR</button>
+<button onclick="show('r1')">MOSTRAR</button>
+
+<div id="f1" class="hidden"></div>
+
+<div id="r1" class="hidden">
+✅ hábitats
+</div>
+
+<hr>
+
+<p>La biodiversidad disminuye por el cambio __________.</p>
+
+<input id="q2">
+
+<button onclick="checkText('q2',['climatico'],'f2')">COMPROBAR</button>
+<button onclick="show('r2')">MOSTRAR</button>
+
+<div id="f2" class="hidden"></div>
+
+<div id="r2" class="hidden">
+✅ climático
+</div>
+
+<hr>
+
+<p>La caza abusiva produce __________ de especies.</p>
+
+<input id="q3">
+
+<button onclick="checkText('q3',['sobreexplotacion'],'f3')">COMPROBAR</button>
+<button onclick="show('r3')">MOSTRAR</button>
+
+<div id="f3" class="hidden"></div>
+
+<div id="r3" class="hidden">
+✅ sobreexplotación
+</div>
+
+</div>
+
+<div class="card orange">
+<h2>3️⃣ Relaciona causa y efecto</h2>
+
+<p>Contaminación →</p>
+
+<select id="s1">
+<option>Selecciona...</option>
+<option>Altera las condiciones físicas y químicas</option>
+<option>Aumenta la biodiversidad</option>
+<option>Crea nuevos ecosistemas</option>
+</select>
+
+<button onclick="checkSelect('s1','Altera las condiciones físicas y químicas','fs1')">
+COMPROBAR
+</button>
+
+<div id="fs1" class="hidden"></div>
+
+<hr>
+
+<p>Destrucción de hábitats →</p>
+
+<select id="s2">
+<option>Selecciona...</option>
+<option>Barreras reproductivas</option>
+<option>Más especies</option>
+<option>Más polinización</option>
+</select>
+
+<button onclick="checkSelect('s2','Barreras reproductivas','fs2')">
+COMPROBAR
+</button>
+
+<div id="fs2" class="hidden"></div>
+
+</div>
+
+<div class="card">
+<h2>4️⃣ Interpreta las imágenes</h2>
+
+<p>¿Por qué es preocupante la desaparición de las abejas?</p>
+
+<textarea id="q4"></textarea>
+
+<button onclick="checkText('q4',['polinizacion','flores','alimentacion','biodiversidad'],'f4')">
+COMPROBAR
+</button>
+
+<button onclick="show('r4')">
+MOSTRAR RESPUESTA
+</button>
+
+<div id="f4" class="hidden"></div>
+
+<div id="r4" class="hidden">
+✅ Porque las abejas son esenciales para la polinización y para mantener la biodiversidad.
+</div>
+
+<hr>
+
+<p>¿Qué ocurrió con el dodo?</p>
+
+<textarea id="q5"></textarea>
+
+<button onclick="checkText('q5',['extincion','especies exoticas','ratas','perros','cerdos'],'f5')">
+COMPROBAR
+</button>
+
+<button onclick="show('r5')">
+MOSTRAR RESPUESTA
+</button>
+
+<div id="f5" class="hidden"></div>
+
+<div id="r5" class="hidden">
+✅ Se extinguió tras la introducción de especies exóticas.
+</div>
+
+</div>
+
+<div class="card red">
+<h2>5️⃣ Detecta el error</h2>
+
+<p>“La introducción de especies exóticas siempre mejora los ecosistemas.”</p>
+
+<textarea id="q6"></textarea>
+
+<button onclick="checkText('q6',['problemas','extincion','biodiversidad','ecosistemas'],'f6')">
+COMPROBAR
+</button>
+
+<button onclick="show('r6')">
+MOSTRAR CORRECCIÓN
+</button>
+
+<div id="f6" class="hidden"></div>
+
+<div id="r6" class="hidden">
+❌ Error: las especies exóticas pueden alterar ecosistemas y provocar extinciones.
+</div>
+
+</div>
+
+<div class="card">
+<h2>6️⃣ Clasifica ejemplos</h2>
+
+<p>Caza abusiva →</p>
+
+<select id="s3">
+<option>Selecciona...</option>
+<option>Sobreexplotación</option>
+<option>Contaminación</option>
+<option>Cambio climático</option>
+</select>
+
+<button onclick="checkSelect('s3','Sobreexplotación','fs3')">
+COMPROBAR
+</button>
+
+<div id="fs3" class="hidden"></div>
+
+<hr>
+
+<p>Vertidos tóxicos →</p>
+
+<select id="s4">
+<option>Selecciona...</option>
+<option>Contaminación</option>
+<option>Sobreexplotación</option>
+<option>Especies exóticas</option>
+</select>
+
+<button onclick="checkSelect('s4','Contaminación','fs4')">
+COMPROBAR
+</button>
+
+<div id="fs4" class="hidden"></div>
+
+</div>
+
+<div class="card orange">
+<h2>7️⃣ Pensamiento crítico</h2>
+
+<p>¿Por qué la desaparición de las abejas puede afectar a los seres humanos?</p>
+
+<textarea id="q7"></textarea>
+
+<button onclick="checkText('q7',['polinizacion','alimentos','flores','cultivos'],'f7')">
+COMPROBAR
+</button>
+
+<button onclick="show('r7')">
+MOSTRAR IDEA
+</button>
+
+<div id="f7" class="hidden"></div>
+
+<div id="r7" class="hidden">
+💡 Porque muchos cultivos dependen de la polinización realizada por las abejas.
+</div>
+
+</div>
+
+<div class="card">
+<h2>8️⃣ Ordena el proceso</h2>
+
+<textarea placeholder="Ordena: destrucción de hábitats → menos especies → pérdida de biodiversidad"></textarea>
+
+<button onclick="show('r8')">
+MOSTRAR ORDEN
+</button>
+
+<div id="r8" class="hidden">
+🌳 destrucción de hábitats → 🐾 menos especies → 🌍 pérdida de biodiversidad
+</div>
+
+</div>
+
+<div class="card green">
+<h2>9️⃣ Esquema vacío final</h2>
+
+<textarea placeholder="
+PÉRDIDA DE BIODIVERSIDAD
+
+1.
+2.
+3.
+4.
+5.
+"></textarea>
+
+<button onclick="show('r9')">
+MOSTRAR ESQUEMA
+</button>
+
+<div id="r9" class="hidden">
+1. Destrucción de hábitats<br>
+2. Contaminación<br>
+3. Cambio climático<br>
+4. Sobreexplotación<br>
+5. Introducción de especies exóticas
+</div>
+
+</div>
+
+<div class="card red">
+<h2>🔟 Examen final con puntuación</h2>
+
+<p>1. ¿Qué es la biodiversidad?</p>
+
+<textarea id="e1"></textarea>
+
+<button onclick="checkText('e1',['seres vivos','especies','variedad'],'fe1')">
+COMPROBAR
+</button>
+
+<div id="fe1" class="hidden"></div>
+
+<hr>
+
+<p>2. ¿Qué provoca la contaminación?</p>
+
+<textarea id="e2"></textarea>
+
+<button onclick="checkText('e2',['altera','condiciones','fisicas','quimicas'],'fe2')">
+COMPROBAR
+</button>
+
+<div id="fe2" class="hidden"></div>
+
+<hr>
+
+<p>3. ¿Qué problema produce la destrucción de hábitats?</p>
+
+<textarea id="e3"></textarea>
+
+<button onclick="checkText('e3',['barreras','reproductivas','menos especies'],'fe3')">
+COMPROBAR
+</button>
+
+<div id="fe3" class="hidden"></div>
+
+<hr>
+
+<p>4. ¿Qué son las especies exóticas?</p>
+
+<textarea id="e4"></textarea>
+
+<button onclick="checkText('e4',['introducidas','otro lugar','ecosistema'],'fe4')">
+COMPROBAR
+</button>
+
+<div id="fe4" class="hidden"></div>
+
+<hr>
+
+<p class="score">
+Puntuación: <span id="score">0 / 0</span>
+</p>
+
+</div>
+
+</main>
+
+</body>
+</html>
